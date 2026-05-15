@@ -19,6 +19,8 @@ let treeIntervalId = null;
 
 restartBtn.style.display = "none";
 
+
+
 // Handle jump
 document.addEventListener("keydown", function (event) {
   if ((event.code === "Space" || event.code === "ArrowUp") && !gameOver) {
@@ -55,7 +57,9 @@ function moveTree() {
   treeIntervalId = setInterval(() => {
     if (gameOver) return;
 
+
     treePosition -= runSpeed;
+
 
     // When the tree is out of the screen
     // reset the tree position to the right again
@@ -204,8 +208,13 @@ function startScore() {
     if (gameOver) return;
 
     score += 1;
+    runSpeed = baseSpeed + Math.floor(score / 100);
+
     updateScoreDisplay();
+
   }, 100); // 0.1 seconds = 100ms
+
+   
 }
 
 function stopScore() {
