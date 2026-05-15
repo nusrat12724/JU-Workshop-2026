@@ -19,8 +19,6 @@ let treeIntervalId = null;
 
 restartBtn.style.display = "none";
 
-
-
 // Handle jump
 document.addEventListener("keydown", function (event) {
   if ((event.code === "Space" || event.code === "ArrowUp") && !gameOver) {
@@ -68,6 +66,11 @@ function moveTree() {
 
       // Set random tree height in between 50px-70px after 200 score
       if (score > 200) {
+    treePosition = Math.floor(Math.random() * 400) + 600; 
+  } else {
+    treePosition = 600;
+  }
+      if (score > 200) {
         const randomHeight = Math.floor(Math.random() * 20) + 50;
         tree.style.height = randomHeight + "px";
         tree.style.width = 48 * (randomHeight / 100) + "px";
@@ -79,6 +82,7 @@ function moveTree() {
     }
     tree.style.left = treePosition + "px";
   }, 20);
+
 }
 
 function stopTreeMovement() {
